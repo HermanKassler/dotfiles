@@ -369,6 +369,7 @@
     # General appearance
     dark = true
     syntax-theme = gruvbox-dark
+    # side-by-side = true
     # File
     file-style = "#FFFFFF" bold
     file-added-label = [+]

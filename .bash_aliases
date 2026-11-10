@@ -42,9 +42,11 @@ alias top='btop'
 alias mntwin='sudo mount /dev/sda3 /mnt/windows'
 alias cdwin='cd /mnt/windows/Users/toreg/'
 alias mtgn='v ~/Documents/MTGN/notes/'
-alias notes='nvim ~/Documents/kth/notes/home-1770477200.md'
-alias lz='eza'
+alias notes='cd ~/Documents/kth/notes && v home-1770477200.md'
+alias lz='eza --icons=always --group-directories-first'
 alias open='xdg-open'
+alias ls='eza --icons=always --group-directories-first'
+alias tree='eza --tree --icons=always --group-directories-last'
 
 function cdir(){
     mkdir $1
@@ -75,7 +77,7 @@ alias dot='cd ~/dotfiles'
 alias ..='cd ..'
 alias ../..='cd ../..'
 
-show_file_or_dir_preview="if [ -d {} ]; then tree -L 1 -C --dirsfirst {} | head -200; else bat --color=always --theme gruvbox-dark --line-range :500 {};fi"
+show_file_or_dir_preview="if [ -d {} ]; then eza --tree --color=always -L 1 --group-directories-first --icons=always {} | head -200; else bat --color=always --theme gruvbox-dark --line-range :500 {};fi"
 # show_file_or_dir_preview="if [ -d {} ]; then eza --color=always {} | head -200; else bat --color=always --theme gruvbox-dark --line-range :500 {};fi"
 function fd() {
     local dirname
@@ -114,6 +116,37 @@ function fvimd() {
     local dirname
     dirname=$(fdfind . ./ -H| fzf --preview  "$show_file_or_dir_preview" -m --preview-window '~3' --style=full) || return
     nvim "$dirname"
+}
+
+RG_PREFIX="rg --column --line-number --no-heading --color=always --smart-case "
+INITIAL_QUERY="${*:-}"
+function frg() {
+rm -f /tmp/rg-fzf-{r,f}
+fzf --ansi --disabled --query "$INITIAL_QUERY" \
+    --bind "start:reload:$RG_PREFIX {q}" \
+    --bind "change:reload:sleep 0.1; $RG_PREFIX {q} || true" \
+    --bind 'ctrl-t:transform:[[ ! $FZF_PROMPT =~ ripgrep ]] &&
+      echo "rebind(change)+change-prompt(1. ripgrep> )+disable-search+transform-query:echo \{q} > /tmp/rg-fzf-f; cat /tmp/rg-fzf-r" ||
+      echo "unbind(change)+change-prompt(2. fzf> )+enable-search+transform-query:echo \{q} > /tmp/rg-fzf-r; cat /tmp/rg-fzf-f"' \
+    --color "hl:-1:underline,hl+:-1:underline:reverse" \
+    --prompt '1. ripgrep> ' \
+    --delimiter : \
+    --header 'CTRL-T: Switch between ripgrep/fzf' \
+    --preview 'bat --color=always {1} --highlight-line {2}' \
+    --preview-window '~3' \
+    --style=full\
+    --bind 'enter:become(nvim {1} +{2})'
+}
+
+fdiff() {
+  local root
+  root=$(git rev-parse --show-toplevel) || return
+
+  f=$(git diff "$@" --name-only |  sed "s|^|$root/|"  |
+    fzf -m --ansi \
+      --preview "git diff $* --color=always -- {} | delta --width \$FZF_PREVIEW_COLUMNS" ) || return
+    nvim "$f"
+
 }
 
 

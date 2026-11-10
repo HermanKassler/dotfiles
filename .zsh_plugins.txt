@@ -2,3 +2,5 @@ zsh-users/zsh-completions
 zsh-users/zsh-autosuggestions
 jeffreytse/zsh-vi-mode
 romkatv/powerlevel10k
+Aloxaf/fzf-tab
+zsh-users/zsh-syntax-highlighting

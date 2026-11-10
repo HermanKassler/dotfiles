@@ -2,7 +2,7 @@ return {
   'snacks.nvim',
   opts = {
     image = {
-      enabled = false,
+      enabled = true,
       math = {
         latex = {
           font_size = 'Large',
