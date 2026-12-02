@@ -82,7 +82,7 @@ function zvm_after_init() {
     bindkey '^r' atuin-search
   # [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
 }
-export PATH="$HOME/.cabal/bin:$HOME/.ghcup/bin:$PATH"
+export PATH="$HOME/.cargo/bin/:$HOME/.cabal/bin:$HOME/.ghcup/bin:$PATH"
 
 
 # tmux

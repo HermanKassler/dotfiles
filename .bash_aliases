@@ -13,6 +13,7 @@ alias gitc='git commit'
 alias dotcam='git -C ~/dotfiles commit -a -m '
 alias dotp='git -C ~/dotfiles push'
 alias gl='git log --graph --abbrev-commit --decorate --format=format:'\''%C(bold blue)%h%C(reset) - %C(bold green)(%ar)%C(reset) %C(white)%s%C(reset) %C(dim white)- %an%C(reset)%C(auto)%d%C(reset)'\'' --all'
+alias gg='git-graph --color always | less -R -F'
 alias lg='lazygit'
 
 #------------------NVIM------------------
@@ -29,9 +30,10 @@ alias ta='tmux attach'
 alias td='tmux detach'
 
 #------------------SSH------------------
-alias sshkth='ssh toreste@staff-shell.sys.kth.se'
+alias sshkth='ssh toreste@student-shell.sys.kth.se'
 [ "$TERM" = "xterm-kitty" ] && alias ssh="kitty +kitten ssh"
-alias mntkth='sshfs toreste@staff-shell.sys.kth.se ~/Documents/kth/ssh-mnt'
+alias mntkth='sshfs toreste@student-shell.sys.kth.se ~/Documents/kth/ssh-mnt'
+alias mntafs='sshfs toreste@student-shell.sys.kth.se:/afs/nada.kth.se/info/D-sektionen ~/Documents/kth/ssh-mnt'
 
 #-----------------CLIs/Related------------
 alias neofetch='fastfetch'

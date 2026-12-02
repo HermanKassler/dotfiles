@@ -9,3 +9,4 @@ function gruvbox() {
 
     for ((i=1; i <= $#names; i++)) print -P "%K{${colors[$i]}} %F{#000000} ${names[$i]} - ${colors[$i]}"
 }
+

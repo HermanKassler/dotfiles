@@ -103,7 +103,7 @@ return {
         -- java_language_server = {},
         jdtls = {},
         pyright = {},
-        black = {},
+        -- black = {},
         rust_analyzer = {},
         hls = {},
         tinymist = {

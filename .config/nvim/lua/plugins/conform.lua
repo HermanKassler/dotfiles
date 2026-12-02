@@ -38,11 +38,11 @@ return {
       formatters = {
         custom_clang = {
           command = 'clang-format',
-          args = '--style="{BasedOnStyle: llvm, IndentWidth: 4, ColumnLimit: 100}"',
+          args = '--style="{BasedOnStyle: llvm, IndentWidth: 4, ColumnLimit: 120}"',
         },
         custom_google = {
           command = 'google-java-format',
-          args = { '--aosp', '$FILENAME' },
+          args = { '--aosp', '-' },
         },
         custom_prettier = {
           command = 'prettier',
@@ -51,7 +51,7 @@ return {
       },
       formatters_by_ft = {
         lua = { 'stylua' },
-        c = { 'custom_clang' },
+        c = { 'clang-format' },
         -- Conform can also run multiple formatters sequentially
         python = { 'black', 'autoflake' },
         javascript = { 'prettier' },

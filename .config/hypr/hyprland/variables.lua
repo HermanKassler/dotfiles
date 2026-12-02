@@ -7,6 +7,9 @@ hl.env("GTK_IM_MODULE", "simple")
 hl.env("QT_QPA_PLATFORMTHEME", "gtk3")
 hl.env("AQ_DRM_DEVICES", "/dev/dri/card1:/dev/dri/card0")
 
+-- enables blur on ghostty
+hl.env("GDK_WAYLAND_DISABLE", "ext_background_effect_manager_v1")
+
 hl.config({ ecosystem = {
 	no_donation_nag = true,
 } })
