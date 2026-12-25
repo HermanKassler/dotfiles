@@ -22,12 +22,19 @@ vim.keymap.set('n', '[c', function()
   require('treesitter-context').go_to_context(vim.v.count1)
 end, { silent = true, desc = 'Go to context' })
 
--- Clear highlights on search when pressing <Esc> in normal modf-  See `:help hlsearch`
-vim.keymap.set('n', '<Esc>', '<cmd>nohlsearch<CR>')
-
 vim.keymap.set('n', '<leader>cd', '<cmd>cd %:p:h<CR><cmd>pwd<cr>', { desc = '[C][D] to directory of open file' })
 
 -- QoL
+vim.keymap.set('n', '<Esc>', function()
+  local ns = vim.api.nvim_create_namespace 'nvim.multicursor'
+  local has_cursors = #vim.api.nvim_buf_get_extmarks(0, ns, 0, -1, { limit = 1 }) > 0
+  if has_cursors then
+    vim.api.nvim_buf_clear_namespace(0, ns, 0, -1)
+  else
+    vim.cmd 'nohlsearch'
+  end
+end, { desc = 'Clear multicursors (or search highlight)' })
+
 vim.keymap.set('n', '<leader>,', 'A;<Esc>', { desc = 'Add a ; at end of line' })
 vim.keymap.set('n', 'z1', '1z=]s', { desc = 'Select best spelling suggestion' })
 
