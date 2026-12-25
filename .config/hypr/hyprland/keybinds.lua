@@ -2,11 +2,11 @@
 local mainMod = "SUPER + " -- Sets "Windows" key as main modifier
 
 hl.bind(mainMod .. " Q", hl.dsp.window.close())
-hl.bind(mainMod .. " return", hl.dsp.exec_cmd(terminal))
-hl.bind(mainMod .. " E", hl.dsp.exec_cmd(fileManager))
-hl.bind(mainMod .. " B", hl.dsp.exec_cmd(browser))
+hl.bind(mainMod .. " return", hl.dsp.exec_cmd(Terminal))
+hl.bind(mainMod .. " E", hl.dsp.exec_cmd(FileManager))
+hl.bind(mainMod .. " B", hl.dsp.exec_cmd(Browser))
 hl.bind(mainMod .. " N", hl.dsp.exec_cmd(" /home/tore/.config/nvim-wl-anywhere/nvim-wl-anywhere.sh"))
-hl.bind(mainMod .. "D", hl.dsp.exec_cmd(menu))
+hl.bind(mainMod .. "D", hl.dsp.exec_cmd(Menu))
 hl.bind(mainMod .. "SHIFT + D", function()
 	print(#hl.get_monitors() == 1)
 	print(hl.get_monitors()[1])
@@ -15,7 +15,6 @@ hl.bind(mainMod .. "SHIFT + D", function()
 	end
 end)
 
-hl.bind(mainMod .. "SHIFT + F", hl.dsp.exec_cmd(" ulauncher-toggle"))
 -- hl.bind(mainMod .."P + pseudohl.dsp.exec_cmd(" "))-- dwindle
 hl.bind(mainMod .. "S", hl.dsp.layout("togglesplit"))
 hl.bind(mainMod .. "F", hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" }))
@@ -26,7 +25,6 @@ local noctalia = "noctalia msg "
 
 -- hl.bind(mainMod .. "SPACE", hl.dsp.exec_cmd(noctalia .. "panel-toggle launcher"))
 hl.bind(mainMod .. "SHIFT + B", hl.dsp.exec_cmd(noctalia .. "bar-toggle"))
--- hl.bind(mainMod .. "period", hl.dsp.exec_cmd(noctalia .. "panel-toggle emoji"))
 hl.bind(mainMod .. "SHIFT + C", hl.dsp.exec_cmd(noctalia .. "panel-toggle control-center"))
 hl.bind(mainMod .. "SHIFT + W", hl.dsp.exec_cmd(noctalia .. "panel-toggle Wallpaper"))
 hl.bind(mainMod .. "comma", hl.dsp.exec_cmd(noctalia .. " settings-toggle"))
@@ -36,7 +34,6 @@ hl.bind(mainMod .. "SHIFT + S", hl.dsp.exec_cmd("hyprshot --freeze -m region"))
 
 hl.bind(mainMod .. "C", hl.dsp.exec_cmd("gnome-calculator"))
 hl.bind(mainMod .. "SHIFT + P", hl.dsp.exec_cmd("hyprpicker -a"))
---
 -- hl.bind(mainMod .. "V", hl.dsp.exec_cmd("cliphist list | rofi -dmenu | cliphist decode | wl-paste"))
 hl.bind(mainMod .. "V", hl.dsp.exec_cmd("vicinae vicinae://launch/clipboard/history"))
 hl.bind(mainMod .. "period", hl.dsp.exec_cmd("vicinae vicinae://launch/core/search-emojis"))

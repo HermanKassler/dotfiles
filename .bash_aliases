@@ -35,6 +35,10 @@ alias sshkth='ssh toreste@student-shell.sys.kth.se'
 alias mntkth='sshfs toreste@student-shell.sys.kth.se ~/Documents/kth/ssh-mnt'
 alias mntafs='sshfs toreste@student-shell.sys.kth.se:/afs/nada.kth.se/info/D-sektionen ~/Documents/kth/ssh-mnt'
 
+
+#-----------------Tailscale------------
+alias taildrop='tailscale file cp '
+
 #-----------------CLIs/Related------------
 alias neofetch='fastfetch'
 alias dircp='pwd | wl-copy && echo "Copied pwd"'
@@ -44,7 +48,7 @@ alias top='btop'
 alias mntwin='sudo mount /dev/sda3 /mnt/windows'
 alias cdwin='cd /mnt/windows/Users/toreg/'
 alias mtgn='v ~/Documents/MTGN/notes/'
-alias notes='cd ~/Documents/kth/notes && v home-1770477200.md'
+alias notes='cd ~/Documents/kth/notes/notes && v home-1770477200.md'
 alias lz='eza --icons=always --group-directories-first'
 alias open='xdg-open'
 alias ls='eza --icons=always --group-directories-first'

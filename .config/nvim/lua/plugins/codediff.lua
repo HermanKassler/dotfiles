@@ -1,6 +1,7 @@
 return {
   {
     'esmuellert/codediff.nvim',
+    event = 'VeryLazy',
     cmd = 'CodeDiff',
     opts = {
       explorer = {

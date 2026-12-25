@@ -18,9 +18,7 @@ hl.config({ ecosystem = {
 --##   PROGRAMS  ###
 --##################
 
-terminal = "ghostty --gtk-single-instance=true"
-fileManager = "nemo"
-menu = "vicinae toggle"
--- menu = "rofi -show drun"
---
-browser = "zen-browser"
+Terminal = "ghostty --gtk-single-instance=true"
+FileManager = "nemo"
+Menu = "vicinae toggle"
+Browser = "zen-browser"

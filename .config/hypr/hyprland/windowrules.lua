@@ -152,6 +152,7 @@ hl.layer_rule({
 	blur = false,
 	blur_popups = true,
 })
+
 hl.window_rule({
 	name = "Ulauncher",
 	match = { class = "Ulauncher", title = "^(Ulauncher - Application Launcher)*" },
@@ -169,12 +170,12 @@ hl.window_rule({
 	no_shadow = true,
 })
 
-hl.window_rule({
-	name = "vicinae",
-	match = { class = "vicinae" },
-	border_size = 0,
-	rounding = 10,
-})
+-- hl.window_rule({
+-- 	name = "vicinae",
+-- 	match = { class = "vicinae" },
+-- 	border_size = 0,
+-- 	rounding = 10,
+-- })
 
 local function applicationRuleTimer(rule)
 	local appTimer = hl.timer(function()
